@@ -13,11 +13,14 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 public class MafiaBrand {
+    public static final boolean HIDE_PREMIUM = true;
+    public static final boolean HIDE_STARS = true;
+
     public static void applyDefaultTheme(Activity a) {
         try {
             SharedPreferences sp = a.getSharedPreferences("mafia_brand", Context.MODE_PRIVATE);
-            if (sp.getBoolean("themed2", false)) return;
-            sp.edit().putBoolean("themed2", true).apply();
+            if (sp.getBoolean("themed3", false)) return;
+            sp.edit().putBoolean("themed3", true).apply();
             java.io.File f = new java.io.File(a.getCacheDir(), "Mafia.attheme");
             java.io.InputStream in = a.getAssets().open("Mafia.attheme");
             java.io.FileOutputStream out = new java.io.FileOutputStream(f);
@@ -47,7 +50,23 @@ public class MafiaBrand {
             "المجلدات (Folders)",
             "الأجهزة المتصلة",
             "عن مافيا (تطبيق غير رسمي)"};
-        new AlertDialog.Builder(a).setTitle("لوحة تحكم مافيا")
+        LinearLayout head = new LinearLayout(a);
+        head.setOrientation(LinearLayout.VERTICAL);
+        head.setGravity(Gravity.CENTER_HORIZONTAL);
+        float dd = a.getResources().getDisplayMetrics().density;
+        ImageView logo = new ImageView(a);
+        logo.setImageResource(a.getResources().getIdentifier("mafia_hero", "drawable", a.getPackageName()));
+        logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        head.addView(logo, new LinearLayout.LayoutParams((int) (200 * dd), (int) (190 * dd)));
+        TextView ht = new TextView(a);
+        ht.setText("لوحة تحكم مافيا");
+        ht.setTextSize(20);
+        ht.setTypeface(Typeface.DEFAULT_BOLD);
+        ht.setGravity(Gravity.CENTER);
+        ht.setTextColor(Color.rgb(168, 85, 255));
+        ht.setPadding(0, 0, 0, (int) (8 * dd));
+        head.addView(ht);
+        new AlertDialog.Builder(a).setCustomTitle(head)
             .setItems(names, (d, w) -> {
                 try {
                     switch (w) {
@@ -81,8 +100,8 @@ public class MafiaBrand {
             box.setPadding(p, p, p, p);
             ImageView iv = new ImageView(a);
             iv.setImageResource(a.getResources().getIdentifier("mafia_hero", "drawable", a.getPackageName()));
-            iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            box.addView(iv, new LinearLayout.LayoutParams((int) (150 * d), (int) (150 * d)));
+            iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            box.addView(iv, new LinearLayout.LayoutParams((int) (230 * d), (int) (240 * d)));
             TextView t = new TextView(a);
             t.setText("أهلاً بيك في مافيا\nبتاع عمك الهولندي");
             t.setTextSize(22);

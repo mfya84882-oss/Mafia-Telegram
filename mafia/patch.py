@@ -61,7 +61,7 @@ os.makedirs("TMessagesProj/src/main/assets", exist_ok=True)
 shutil.copy("mafia/Mafia.attheme", "TMessagesProj/src/main/assets/Mafia.attheme")
 shutil.copy("mafia/MafiaBrand.java", "TMessagesProj/src/main/java/org/telegram/ui/MafiaBrand.java")
 os.makedirs("TMessagesProj/src/main/res/drawable-nodpi", exist_ok=True)
-Image.open("mafia/icon.png").convert("RGB").resize((512, 512), Image.LANCZOS).save("TMessagesProj/src/main/res/drawable-nodpi/mafia_hero.png")
+Image.open("mafia/logo.png").convert("RGB").save("TMessagesProj/src/main/res/drawable-nodpi/mafia_hero.png")
 sub_file("TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java",
          r"(protected void onResume\(\) \{\s*super\.onResume\(\);)", r"\1\n        MafiaBrand.maybeWelcome(this);")
 def brand(path, words):
@@ -86,3 +86,10 @@ sub_file("TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java",
          r"(position == faqRow\) \{\s*)Browser\.openUrl\(getParentActivity\(\), LocaleController\.getString\(R\.string\.TelegramFaqUrl\)\);",
          r"\1MafiaBrand.openPanel(ProfileActivity.this);")
 print("panel ok")
+
+pa = "TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java"
+sub_file(pa, r"if \(!getMessagesController\(\)\.premiumFeaturesBlocked\(\)\) \{(\s*)premiumRow = rowCount\+\+;",
+         r"if (!getMessagesController().premiumFeaturesBlocked() && !MafiaBrand.HIDE_PREMIUM) {\1premiumRow = rowCount++;")
+sub_file(pa, r"if \(getMessagesController\(\)\.starsPurchaseAvailable\(\)\) \{(\s*)starsRow = rowCount\+\+;",
+         r"if (getMessagesController().starsPurchaseAvailable() && !MafiaBrand.HIDE_STARS) {\1starsRow = rowCount++;")
+print("hide rows ok")

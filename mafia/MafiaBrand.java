@@ -16,8 +16,8 @@ public class MafiaBrand {
     public static void applyDefaultTheme(Activity a) {
         try {
             SharedPreferences sp = a.getSharedPreferences("mafia_brand", Context.MODE_PRIVATE);
-            if (sp.getBoolean("themed", false)) return;
-            sp.edit().putBoolean("themed", true).apply();
+            if (sp.getBoolean("themed2", false)) return;
+            sp.edit().putBoolean("themed2", true).apply();
             java.io.File f = new java.io.File(a.getCacheDir(), "Mafia.attheme");
             java.io.InputStream in = a.getAssets().open("Mafia.attheme");
             java.io.FileOutputStream out = new java.io.FileOutputStream(f);
@@ -26,9 +26,45 @@ public class MafiaBrand {
             while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
             out.close();
             in.close();
-            org.telegram.ui.ActionBar.Theme.applyThemeFile(f, "Mafia.attheme", null, false);
+            org.telegram.ui.ActionBar.Theme.ThemeInfo info = org.telegram.ui.ActionBar.Theme.applyThemeFile(f, "Mafia.attheme", null, false);
+            if (info != null) {
+                org.telegram.ui.ActionBar.Theme.selectedAutoNightType = org.telegram.ui.ActionBar.Theme.AUTO_NIGHT_TYPE_NONE;
+                org.telegram.ui.ActionBar.Theme.saveAutoNightThemeConfig();
+                org.telegram.ui.ActionBar.Theme.setCurrentNightTheme(info);
+            }
         } catch (Throwable ignore) {
         }
+    }
+
+    public static void openPanel(final org.telegram.ui.ActionBar.BaseFragment fr) {
+        final Activity a = fr.getParentActivity();
+        if (a == null) return;
+        final String[] names = new String[]{
+            "الثيمات والمظهر (Chat Settings)",
+            "الإشعارات والأصوات",
+            "الخصوصية والأمان (قفل التطبيق، آخر ظهور)",
+            "البيانات والتخزين (التحميل التلقائي)",
+            "المجلدات (Folders)",
+            "الأجهزة المتصلة",
+            "عن مافيا (تطبيق غير رسمي)"};
+        new AlertDialog.Builder(a).setTitle("لوحة تحكم مافيا")
+            .setItems(names, (d, w) -> {
+                try {
+                    switch (w) {
+                        case 0: fr.presentFragment(new ThemeActivity(ThemeActivity.THEME_TYPE_BASIC)); break;
+                        case 1: fr.presentFragment(new NotificationsSettingsActivity()); break;
+                        case 2: fr.presentFragment(new PrivacySettingsActivity()); break;
+                        case 3: fr.presentFragment(new DataSettingsActivity()); break;
+                        case 4: fr.presentFragment(new FiltersSetupActivity()); break;
+                        case 5: fr.presentFragment(new SessionsActivity(0)); break;
+                        default:
+                            new AlertDialog.Builder(a).setTitle("مافيا")
+                                .setMessage("تطبيق غير رسمي مبني على كود تيليجرام المفتوح (GPL v2). مش تابع لتيليجرام.\nالكود: github.com/mfya84882-oss/Mafia-Telegram")
+                                .setPositiveButton("تمام", null).show();
+                    }
+                } catch (Throwable ignore) {
+                }
+            }).setNegativeButton("إغلاق", null).show();
     }
 
     public static void maybeWelcome(Activity a) {

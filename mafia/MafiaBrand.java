@@ -52,15 +52,22 @@ public class MafiaBrand {
             SharedPreferences sp = a.getSharedPreferences("mafia_brand", Context.MODE_PRIVATE);
             if (sp.getBoolean("themed3", false)) return;
             sp.edit().putBoolean("themed3", true).apply();
-            java.io.File f = new java.io.File(a.getCacheDir(), "Mafia.attheme");
-            java.io.InputStream in = a.getAssets().open("Mafia.attheme");
+            applyThemeAsset(a, "Mafia.attheme");
+        } catch (Throwable ignore) {
+        }
+    }
+
+    public static void applyThemeAsset(Activity a, String name) {
+        try {
+            java.io.File f = new java.io.File(a.getCacheDir(), name);
+            java.io.InputStream in = a.getAssets().open(name);
             java.io.FileOutputStream out = new java.io.FileOutputStream(f);
             byte[] buf = new byte[8192];
             int n;
             while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
             out.close();
             in.close();
-            org.telegram.ui.ActionBar.Theme.ThemeInfo info = org.telegram.ui.ActionBar.Theme.applyThemeFile(f, "Mafia.attheme", null, false);
+            org.telegram.ui.ActionBar.Theme.ThemeInfo info = org.telegram.ui.ActionBar.Theme.applyThemeFile(f, name, null, false);
             if (info != null) {
                 org.telegram.ui.ActionBar.Theme.selectedAutoNightType = org.telegram.ui.ActionBar.Theme.AUTO_NIGHT_TYPE_NONE;
                 org.telegram.ui.ActionBar.Theme.saveAutoNightThemeConfig();
@@ -70,10 +77,62 @@ public class MafiaBrand {
         }
     }
 
+    public static void openThemes(final Activity a) {
+        final String[] n = new String[]{"مافيا بنفسجي (الأصلي)", "مافيا أحمر", "مافيا أزرق", "مافيا ذهبي"};
+        final String[] f = new String[]{"Mafia.attheme", "MafiaRed.attheme", "MafiaBlue.attheme", "MafiaGold.attheme"};
+        new AlertDialog.Builder(a).setTitle("ثيمات مافيا").setItems(n, (d, w) -> applyThemeAsset(a, f[w])).setNegativeButton("إغلاق", null).show();
+    }
+
+    public static void openFeatures(final Activity a) {
+        final LinearLayout box = new LinearLayout(a);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int p = (int) (16 * a.getResources().getDisplayMetrics().density);
+        box.setPadding(p, p, p, 0);
+        final String[] t = new String[]{
+            "رفع الموبايل للأذن لتسجيل صوتي",
+            "إيموجي كبير في الرسايل",
+            "عرض المحادثات بثلاث سطور",
+            "استخدام خط النظام للعناوين بدل Tajawal (بيحتاج إعادة فتح التطبيق)",
+            "تكرار الاستيكرز المتحركة"};
+        boolean[] v = new boolean[]{
+            org.telegram.messenger.SharedConfig.raiseToSpeak,
+            org.telegram.messenger.SharedConfig.allowBigEmoji,
+            org.telegram.messenger.SharedConfig.useThreeLinesLayout,
+            org.telegram.messenger.SharedConfig.useSystemBoldFont,
+            org.telegram.messenger.SharedConfig.loopStickers()};
+        for (int i = 0; i < t.length; i++) {
+            final int idx = i;
+            android.widget.CheckBox cb = new android.widget.CheckBox(a);
+            cb.setText(t[i]);
+            cb.setChecked(v[i]);
+            cb.setTextSize(15);
+            cb.setPadding(0, p / 4, 0, p / 4);
+            cb.setOnCheckedChangeListener((x, on) -> {
+                try {
+                    switch (idx) {
+                        case 0: org.telegram.messenger.SharedConfig.toggleRaiseToSpeak(); break;
+                        case 1: org.telegram.messenger.SharedConfig.toggleBigEmoji(); break;
+                        case 2: org.telegram.messenger.SharedConfig.setUseThreeLinesLayout(on); break;
+                        case 3: org.telegram.messenger.SharedConfig.toggleUseSystemBoldFont(); break;
+                        default: org.telegram.messenger.SharedConfig.toggleLoopStickers();
+                    }
+                } catch (Throwable ignore) {
+                }
+            });
+            box.addView(cb);
+        }
+        ScrollView sv = new ScrollView(a);
+        sv.addView(box);
+        new AlertDialog.Builder(a).setTitle("ميزات مافيا").setView(sv).setPositiveButton("تمام", null).show();
+    }
+
     public static void openPanel(final org.telegram.ui.ActionBar.BaseFragment fr) {
         final Activity a = fr.getParentActivity();
         if (a == null) return;
         final String[] names = new String[]{
+            "ميزات مافيا (تشغيل وإيقاف)",
+            "ثيمات مافيا (بنفسجي، أحمر، أزرق، ذهبي)",
+            "قفل التطبيق (PIN / بصمة)",
             "الثيمات والمظهر (Chat Settings)",
             "الإشعارات والأصوات",
             "الخصوصية والأمان (قفل التطبيق، آخر ظهور)",
@@ -101,12 +160,15 @@ public class MafiaBrand {
             .setItems(names, (d, w) -> {
                 try {
                     switch (w) {
-                        case 0: fr.presentFragment(new ThemeActivity(ThemeActivity.THEME_TYPE_BASIC)); break;
-                        case 1: fr.presentFragment(new NotificationsSettingsActivity()); break;
-                        case 2: fr.presentFragment(new PrivacySettingsActivity()); break;
-                        case 3: fr.presentFragment(new DataSettingsActivity()); break;
-                        case 4: fr.presentFragment(new FiltersSetupActivity()); break;
-                        case 5: fr.presentFragment(new SessionsActivity(0)); break;
+                        case 0: openFeatures(a); break;
+                        case 1: openThemes(a); break;
+                        case 2: fr.presentFragment(org.telegram.ui.PasscodeActivity.determineOpenFragment()); break;
+                        case 3: fr.presentFragment(new ThemeActivity(ThemeActivity.THEME_TYPE_BASIC)); break;
+                        case 4: fr.presentFragment(new NotificationsSettingsActivity()); break;
+                        case 5: fr.presentFragment(new PrivacySettingsActivity()); break;
+                        case 6: fr.presentFragment(new DataSettingsActivity()); break;
+                        case 7: fr.presentFragment(new FiltersSetupActivity()); break;
+                        case 8: fr.presentFragment(new SessionsActivity(0)); break;
                         default:
                             new AlertDialog.Builder(a).setTitle("مافيا")
                                 .setMessage("تطبيق غير رسمي مبني على كود تيليجرام المفتوح (GPL v2). مش تابع لتيليجرام.\nالكود: github.com/mfya84882-oss/Mafia-Telegram")

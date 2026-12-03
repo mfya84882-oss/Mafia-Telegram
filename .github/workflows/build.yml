@@ -34,7 +34,11 @@ jobs:
       - name: Build
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon --stacktrace :TMessagesProj_AppStandalone:assembleAfatStandalone
+          for i in 1 2 3 4; do
+            ./gradlew --no-daemon --stacktrace :TMessagesProj_AppStandalone:assembleAfatStandalone && exit 0
+            echo "attempt $i failed, retrying in 90s"; sleep 90
+          done
+          exit 1
       - name: Collect APK
         run: |
           mkdir -p out

@@ -4,6 +4,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     timeout-minutes: 340
     steps:
       - name: Free disk space
@@ -44,7 +46,11 @@ jobs:
           mkdir -p out
           find . -name "*.apk" -path "*Standalone*" -exec cp {} out/ \;
           ls -l out
-      - uses: actions/upload-artifact@v4
-        with:
-          name: mafia-apk
-          path: out/*.apk
+      - name: Private draft release (no public artifact)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=$(ls out/*.apk | head -1)
+          n="Mafia-build${{ github.run_number }}.apk"
+          cp "$f" "out/$n"
+          gh release create "build-${{ github.run_number }}" "out/$n" --draft --title "Mafia build ${{ github.run_number }}" --notes "Unofficial Telegram client, GPL v2. Draft: only the owner can see it."

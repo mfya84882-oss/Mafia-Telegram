@@ -54,3 +54,28 @@ for res in resdirs:
             src.resize((px, px), Image.LANCZOS).save(f, "WEBP"); n += 1
 print("icons replaced:", n)
 print("patched ok")
+
+# ---- build 2: inner branding ----
+import shutil
+shutil.copy("mafia/MafiaBrand.java", "TMessagesProj/src/main/java/org/telegram/ui/MafiaBrand.java")
+os.makedirs("TMessagesProj/src/main/res/drawable-nodpi", exist_ok=True)
+Image.open("mafia/icon.png").convert("RGB").resize((512, 512), Image.LANCZOS).save("TMessagesProj/src/main/res/drawable-nodpi/mafia_hero.png")
+sub_file("TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java",
+         r"(protected void onResume\(\) \{\s*super\.onResume\(\);)", r"\1\n        MafiaBrand.maybeWelcome(this);")
+def brand(path, words):
+    s = open(path, encoding="utf-8").read()
+    def f(m):
+        t = m.group(2)
+        for w in words:
+            t = t.replace(w, "مافيا")
+        return m.group(1) + t + m.group(3)
+    s = re.sub(r'(<string name="(?!.*Url)[^"]*"[^>]*>)([^<]*)(</string>)', f, s)
+    open(path, "w", encoding="utf-8").write(s)
+brand("TMessagesProj/src/main/res/values/strings.xml", ["Telegram"])
+for ar in glob.glob("TMessagesProj/src/main/res/values-ar/strings.xml"):
+    brand(ar, ["تيليجرام", "تليجرام", "تيليغرام", "تلغرام"])
+for p in glob.glob("TMessagesProj/src/main/res/values*/strings.xml"):
+    s = open(p, encoding="utf-8").read()
+    s = re.sub(r'(<string name="(?:TelegramFaq|TelegramFeatures)">)[^<]*(</string>)', r"\1عن مافيا - عمك الهولندي (غير رسمي)\2", s)
+    open(p, "w", encoding="utf-8").write(s)
+print("brand2 ok")

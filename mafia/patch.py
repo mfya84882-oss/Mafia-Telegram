@@ -93,3 +93,14 @@ sub_file(pa, r"if \(!getMessagesController\(\)\.premiumFeaturesBlocked\(\)\) \{(
 sub_file(pa, r"if \(getMessagesController\(\)\.starsPurchaseAvailable\(\)\) \{(\s*)starsRow = rowCount\+\+;",
          r"if (getMessagesController().starsPurchaseAvailable() && !MafiaBrand.HIDE_STARS) {\1starsRow = rowCount++;")
 print("hide rows ok")
+
+# ---- build 6: Arabic bold font + local crown avatar ----
+shutil.copy("mafia/Tajawal-Medium.ttf", "TMessagesProj/src/main/assets/fonts/rmedium.ttf")
+Image.open("mafia/crown.png").convert("RGB").save("TMessagesProj/src/main/res/drawable-nodpi/mafia_crown.png")
+av = "TMessagesProj/src/main/java/org/telegram/ui/Components/AvatarDrawable.java"
+sub_file(av, r"(public void setInfo\(long id, String firstName, String lastName, String custom, Integer customColor, MessagesController\.PeerColor profileColor, boolean advancedGradient\) \{\n        invalidateTextLayout = true;)",
+         r"\1\n        mafiaId = id;")
+sub_file(av, r"(public class AvatarDrawable [^{]*\{)", r"\1\n    private long mafiaId;")
+sub_file(av, r"(\n        if \(avatarType == AVATAR_TYPE_ARCHIVED\) \{\n            if \(archivedAvatarProgress != 0\))",
+         "\n        if (avatarType == AVATAR_TYPE_NORMAL && customIconDrawable == null && org.telegram.ui.MafiaBrand.isSelf(mafiaId)) {\n            org.telegram.ui.MafiaBrand.drawCrown(canvas, size);\n            canvas.restore();\n            return;\n        }\\1")
+print("build6 ok")

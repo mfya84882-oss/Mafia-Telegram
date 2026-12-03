@@ -81,3 +81,8 @@ for p in glob.glob("TMessagesProj/src/main/res/values*/strings.xml"):
     s = re.sub(r'(<string name="(?:TelegramFaq|TelegramFeatures)">)[^<]*(</string>)', r"\1عن مافيا - عمك الهولندي (غير رسمي)\2", s)
     open(p, "w", encoding="utf-8").write(s)
 print("brand2 ok")
+
+sub_file("TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java",
+         r"(position == faqRow\) \{\s*)Browser\.openUrl\(getParentActivity\(\), LocaleController\.getString\(R\.string\.TelegramFaqUrl\)\);",
+         r"\1MafiaBrand.openPanel(ProfileActivity.this);")
+print("panel ok")

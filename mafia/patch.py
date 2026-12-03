@@ -57,6 +57,8 @@ print("patched ok")
 
 # ---- build 2: inner branding ----
 import shutil
+os.makedirs("TMessagesProj/src/main/assets", exist_ok=True)
+shutil.copy("mafia/Mafia.attheme", "TMessagesProj/src/main/assets/Mafia.attheme")
 shutil.copy("mafia/MafiaBrand.java", "TMessagesProj/src/main/java/org/telegram/ui/MafiaBrand.java")
 os.makedirs("TMessagesProj/src/main/res/drawable-nodpi", exist_ok=True)
 Image.open("mafia/icon.png").convert("RGB").resize((512, 512), Image.LANCZOS).save("TMessagesProj/src/main/res/drawable-nodpi/mafia_hero.png")

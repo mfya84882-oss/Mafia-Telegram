@@ -13,7 +13,26 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 public class MafiaBrand {
+    public static void applyDefaultTheme(Activity a) {
+        try {
+            SharedPreferences sp = a.getSharedPreferences("mafia_brand", Context.MODE_PRIVATE);
+            if (sp.getBoolean("themed", false)) return;
+            sp.edit().putBoolean("themed", true).apply();
+            java.io.File f = new java.io.File(a.getCacheDir(), "Mafia.attheme");
+            java.io.InputStream in = a.getAssets().open("Mafia.attheme");
+            java.io.FileOutputStream out = new java.io.FileOutputStream(f);
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            out.close();
+            in.close();
+            org.telegram.ui.ActionBar.Theme.applyThemeFile(f, "Mafia.attheme", null, false);
+        } catch (Throwable ignore) {
+        }
+    }
+
     public static void maybeWelcome(Activity a) {
+        applyDefaultTheme(a);
         try {
             SharedPreferences sp = a.getSharedPreferences("mafia_brand", Context.MODE_PRIVATE);
             if (sp.getBoolean("welcomed", false)) return;

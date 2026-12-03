@@ -1,0 +1,56 @@
+# Rebrand patch for the unofficial "مافيا" client. Run from the repo root.
+# Reads TG_API_ID and TG_API_HASH from the environment (GitHub Actions secrets).
+import os, re, glob, sys
+from PIL import Image, ImageDraw
+
+api_id = os.environ.get("TG_API_ID", "").strip()
+api_hash = os.environ.get("TG_API_HASH", "").strip()
+if not re.fullmatch(r"\d{4,10}", api_id) or not re.fullmatch(r"[0-9a-fA-F]{32}", api_hash):
+    sys.exit("TG_API_ID or TG_API_HASH has a wrong format")
+
+def sub_file(path, pattern, repl, count=1, flags=0):
+    s = open(path, encoding="utf-8").read()
+    n, k = re.subn(pattern, repl, s, count=count, flags=flags)
+    if k == 0:
+        sys.exit("pattern not found in %s: %s" % (path, pattern))
+    open(path, "w", encoding="utf-8").write(n)
+
+# package id
+sub_file("gradle.properties", r"^APP_PACKAGE=.*$", "APP_PACKAGE=com.mafia.tgapp", flags=re.M)
+# api id and hash
+bv = "TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java"
+sub_file(bv, r"public static int APP_ID = \d+;", "public static int APP_ID = %s;" % api_id)
+sub_file(bv, r'public static String APP_HASH = "[0-9a-f]+";', 'public static String APP_HASH = "%s";' % api_hash.lower())
+# app name
+for p in ["TMessagesProj/src/main/res/values/strings.xml"]:
+    sub_file(p, r'(<string name="AppName">)[^<]*(</string>)', r"\1مافيا\2")
+    sub_file(p, r'(<string name="AppNameBeta">)[^<]*(</string>)', r"\1مافيا\2")
+# no Firebase (dummy google-services.json): drop the plugin
+for g in glob.glob("TMessagesProj_App*/build.gradle"):
+    s = open(g, encoding="utf-8").read()
+    s = re.sub(r"^apply plugin: 'com\.google\.gms\.google-services'\s*$", "", s, flags=re.M)
+    open(g, "w", encoding="utf-8").write(s)
+# ABIs: phones only
+for g in glob.glob("TMessagesProj_App*/build.gradle"):
+    s = open(g, encoding="utf-8").read()
+    s = s.replace('abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"', 'abiFilters "armeabi-v7a", "arm64-v8a"')
+    open(g, "w", encoding="utf-8").write(s)
+# icons
+src = Image.open("mafia/icon.png").convert("RGBA")
+sizes = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
+resdirs = ["TMessagesProj/src/main/res", "TMessagesProj_AppStandalone/src/main/res", "TMessagesProj_App/src/main/res"]
+n = 0
+for res in resdirs:
+    for x in glob.glob(res + "/mipmap-anydpi-v26/*.xml"):
+        os.remove(x)
+    for dens, px in sizes.items():
+        for f in glob.glob("%s/mipmap-%s/*launcher*.png" % (res, dens)):
+            im = src.resize((px, px), Image.LANCZOS)
+            if "_round" in os.path.basename(f):
+                mask = Image.new("L", (px, px), 0); ImageDraw.Draw(mask).ellipse((0, 0, px - 1, px - 1), fill=255)
+                out = Image.new("RGBA", (px, px), (0, 0, 0, 0)); out.paste(im, (0, 0), mask); im = out
+            im.save(f); n += 1
+        for f in glob.glob("%s/drawable-%s/ic_launcher_dr.webp" % (res, dens)):
+            src.resize((px, px), Image.LANCZOS).save(f, "WEBP"); n += 1
+print("icons replaced:", n)
+print("patched ok")

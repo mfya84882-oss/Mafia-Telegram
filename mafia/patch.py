@@ -59,6 +59,8 @@ print("patched ok")
 import shutil
 os.makedirs("TMessagesProj/src/main/assets", exist_ok=True)
 shutil.copy("mafia/Mafia.attheme", "TMessagesProj/src/main/assets/Mafia.attheme")
+for _t in ("MafiaRed", "MafiaBlue", "MafiaGold"):
+    shutil.copy("mafia/%s.attheme" % _t, "TMessagesProj/src/main/assets/%s.attheme" % _t)
 shutil.copy("mafia/MafiaBrand.java", "TMessagesProj/src/main/java/org/telegram/ui/MafiaBrand.java")
 os.makedirs("TMessagesProj/src/main/res/drawable-nodpi", exist_ok=True)
 Image.open("mafia/logo.png").convert("RGB").save("TMessagesProj/src/main/res/drawable-nodpi/mafia_hero.png")

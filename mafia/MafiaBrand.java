@@ -13,6 +13,37 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 public class MafiaBrand {
+    private static android.graphics.Bitmap crownBmp;
+    private static final android.graphics.Paint crownPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG | android.graphics.Paint.FILTER_BITMAP_FLAG);
+
+    public static boolean isSelf(long id) {
+        try {
+            if (id == 0) return false;
+            return org.telegram.messenger.UserConfig.getInstance(org.telegram.messenger.UserConfig.selectedAccount).getClientUserId() == id;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    public static void drawCrown(android.graphics.Canvas canvas, int size) {
+        try {
+            if (crownBmp == null) {
+                Context c = org.telegram.messenger.ApplicationLoader.applicationContext;
+                int resId = c.getResources().getIdentifier("mafia_crown", "drawable", c.getPackageName());
+                crownBmp = android.graphics.BitmapFactory.decodeResource(c.getResources(), resId);
+            }
+            if (crownBmp == null) return;
+            android.graphics.BitmapShader shader = new android.graphics.BitmapShader(crownBmp, android.graphics.Shader.TileMode.CLAMP, android.graphics.Shader.TileMode.CLAMP);
+            android.graphics.Matrix mt = new android.graphics.Matrix();
+            float sc = size / (float) crownBmp.getWidth();
+            mt.setScale(sc, sc);
+            shader.setLocalMatrix(mt);
+            crownPaint.setShader(shader);
+            canvas.drawCircle(size / 2.0f, size / 2.0f, size / 2.0f, crownPaint);
+        } catch (Throwable ignore) {
+        }
+    }
+
     public static final boolean HIDE_PREMIUM = true;
     public static final boolean HIDE_STARS = true;
 

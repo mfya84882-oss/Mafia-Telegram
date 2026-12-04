@@ -1,102 +1,1256 @@
 {
- "version": 2,
- "themes": [
-  {
-   "name": "ياقوت",
-   "gold": "#FFE6B8",
-   "red": "#7A0030",
-   "wall": 1
-  },
-  {
-   "name": "كربون",
-   "gold": "#00E5FF",
-   "red": "#102A33",
-   "wall": 3
-  },
-  {
-   "name": "نحاس",
-   "gold": "#E8A87C",
-   "red": "#5C2E12",
-   "wall": 2
-  },
-  {
-   "name": "ثلج",
-   "gold": "#FFFFFF",
-   "red": "#1B3A5C",
-   "wall": 0
-  },
-  {
-   "name": "فوشيا",
-   "gold": "#FF8AD8",
-   "red": "#5A0A45",
-   "wall": 1
-  },
-  {
-   "name": "أخضر عسكري",
-   "gold": "#C8D26B",
-   "red": "#2E3B12",
-   "wall": 3
-  }
- ],
- "icons": [
-  {
-   "name": "دائري ذهبي",
-   "shape": "circle",
-   "ring": "#D4AF37",
-   "fill": "#3A0A0A"
-  },
-  {
-   "name": "مربع مدوّر سماوي",
-   "shape": "squircle",
-   "ring": "#00E5FF",
-   "fill": "#0B1F26"
-  },
-  {
-   "name": "مربع أبيض",
-   "shape": "square",
-   "ring": "#FFFFFF",
-   "fill": "#222222"
-  },
-  {
-   "name": "معيّن وردي",
-   "shape": "diamond",
-   "ring": "#FF8AD8",
-   "fill": "#3A0A2E"
-  },
-  {
-   "name": "دائرة حمراء",
-   "shape": "circle",
-   "ring": "#FF3030",
-   "fill": "#5A0000"
-  },
-  {
-   "name": "مربع مدوّر زيتي",
-   "shape": "squircle",
-   "ring": "#C8D26B",
-   "fill": "#1F2A0A"
-  }
- ],
- "iconPacks": [
-  {
-   "id": "combo",
-   "name": "المجموعة الكاملة",
-   "desc": "شعارات التطبيقات المشهورة + أيقونات النظام (اتصال، رسائل، كاميرا، إعدادات...)",
-   "license": "Simple Icons CC0 1.0 + Material Design Icons Apache 2.0",
-   "url": "https://raw.githubusercontent.com/mfya84882-oss/Mafia-Telegram/master/mafia-launcher/packs/combo.zip"
-  },
-  {
-   "id": "brands",
-   "name": "شعارات التطبيقات",
-   "desc": "واتساب، تيليجرام، يوتيوب، إنستجرام وغيرها",
-   "license": "Simple Icons, CC0 1.0 (الشعارات علامات تجارية لأصحابها)",
-   "url": "https://raw.githubusercontent.com/mfya84882-oss/Mafia-Telegram/master/mafia-launcher/packs/brands.zip"
-  },
-  {
-   "id": "material",
-   "name": "أيقونات النظام",
-   "desc": "اتصال، رسائل، كاميرا، معرض، ساعة، إعدادات...",
-   "license": "Material Design Icons, Apache 2.0",
-   "url": "https://raw.githubusercontent.com/mfya84882-oss/Mafia-Telegram/master/mafia-launcher/packs/material.zip"
-  }
- ]
+"version": 3,
+"themes": [
+{
+"name": "ياقوت",
+"gold": "#FFE6B8",
+"red": "#7A0030",
+"wall": 1,
+"cat": "أحمر"
+},
+{
+"name": "كربون",
+"gold": "#00E5FF",
+"red": "#102A33",
+"wall": 3,
+"cat": "داكن"
+},
+{
+"name": "نحاس",
+"gold": "#E8A87C",
+"red": "#5C2E12",
+"wall": 2,
+"cat": "ذهبي"
+},
+{
+"name": "ثلج",
+"gold": "#FFFFFF",
+"red": "#1B3A5C",
+"wall": 0,
+"cat": "بسيط"
+},
+{
+"name": "فوشيا",
+"gold": "#FF8AD8",
+"red": "#5A0A45",
+"wall": 1,
+"cat": "نيون"
+},
+{
+"name": "أخضر عسكري",
+"gold": "#C8D26B",
+"red": "#2E3B12",
+"wall": 3,
+"cat": "طبيعة"
+},
+{
+"name": "ليل حالك",
+"gold": "#ABE8ED",
+"red": "#28363D",
+"wall": 0,
+"cat": "داكن"
+},
+{
+"name": "ظلام",
+"gold": "#A4B4ED",
+"red": "#28343D",
+"wall": 11,
+"cat": "داكن"
+},
+{
+"name": "فحم",
+"gold": "#9DD6ED",
+"red": "#28323D",
+"wall": 6,
+"cat": "داكن"
+},
+{
+"name": "عتمة",
+"gold": "#9597ED",
+"red": "#282F3D",
+"wall": 9,
+"cat": "داكن"
+},
+{
+"name": "حبر",
+"gold": "#ABCCED",
+"red": "#282D3D",
+"wall": 0,
+"cat": "داكن"
+},
+{
+"name": "غسق",
+"gold": "#B1A4ED",
+"red": "#282B3D",
+"wall": 11,
+"cat": "داكن"
+},
+{
+"name": "سواد الليل",
+"gold": "#9DB4ED",
+"red": "#28293D",
+"wall": 6,
+"cat": "داكن"
+},
+{
+"name": "ظل",
+"gold": "#B895ED",
+"red": "#29283D",
+"wall": 9,
+"cat": "داكن"
+},
+{
+"name": "رماد",
+"gold": "#ABB0ED",
+"red": "#2B283D",
+"wall": 0,
+"cat": "داكن"
+},
+{
+"name": "أبنوس",
+"gold": "#D0A4ED",
+"red": "#2E283D",
+"wall": 11,
+"cat": "داكن"
+},
+{
+"name": "عقيق أسود",
+"gold": "#A79DED",
+"red": "#30283D",
+"wall": 6,
+"cat": "داكن"
+},
+{
+"name": "سكون",
+"gold": "#DD95ED",
+"red": "#32283D",
+"wall": 9,
+"cat": "داكن"
+},
+{
+"name": "دجى",
+"gold": "#C1ABED",
+"red": "#34283D",
+"wall": 0,
+"cat": "داكن"
+},
+{
+"name": "نيزك",
+"gold": "#EDA4EC",
+"red": "#37283D",
+"wall": 11,
+"cat": "داكن"
+},
+{
+"name": "كهف",
+"gold": "#C89DED",
+"red": "#39283D",
+"wall": 6,
+"cat": "داكن"
+},
+{
+"name": "حبر أزرق",
+"gold": "#ED95D9",
+"red": "#3B283D",
+"wall": 9,
+"cat": "داكن"
+},
+{
+"name": "دم",
+"gold": "#FA7C70",
+"red": "#4C0410",
+"wall": 1,
+"cat": "أحمر"
+},
+{
+"name": "جمر",
+"gold": "#FA7966",
+"red": "#52040F",
+"wall": 9,
+"cat": "أحمر"
+},
+{
+"name": "قرمزي",
+"gold": "#FA775C",
+"red": "#57040E",
+"wall": 6,
+"cat": "أحمر"
+},
+{
+"name": "ياقوت أحمر",
+"gold": "#FA7552",
+"red": "#5C050D",
+"wall": 5,
+"cat": "أحمر"
+},
+{
+"name": "ورد أحمر",
+"gold": "#FA7548",
+"red": "#4C0409",
+"wall": 1,
+"cat": "أحمر"
+},
+{
+"name": "كرز",
+"gold": "#FA9970",
+"red": "#520408",
+"wall": 9,
+"cat": "أحمر"
+},
+{
+"name": "عنابي",
+"gold": "#FA9866",
+"red": "#570407",
+"wall": 6,
+"cat": "أحمر"
+},
+{
+"name": "نار",
+"gold": "#FA985C",
+"red": "#5C0505",
+"wall": 5,
+"cat": "أحمر"
+},
+{
+"name": "لهب",
+"gold": "#FA9852",
+"red": "#4C0504",
+"wall": 1,
+"cat": "أحمر"
+},
+{
+"name": "شفق أحمر",
+"gold": "#FA9A48",
+"red": "#520704",
+"wall": 9,
+"cat": "أحمر"
+},
+{
+"name": "رمان",
+"gold": "#FAB570",
+"red": "#570904",
+"wall": 6,
+"cat": "أحمر"
+},
+{
+"name": "قاني",
+"gold": "#FAB666",
+"red": "#5C0C05",
+"wall": 5,
+"cat": "أحمر"
+},
+{
+"name": "توت",
+"gold": "#FAB85C",
+"red": "#4C0C04",
+"wall": 1,
+"cat": "أحمر"
+},
+{
+"name": "فلفل",
+"gold": "#FABB52",
+"red": "#520E04",
+"wall": 9,
+"cat": "أحمر"
+},
+{
+"name": "بركان",
+"gold": "#FABF48",
+"red": "#571104",
+"wall": 6,
+"cat": "أحمر"
+},
+{
+"name": "وردة الليل",
+"gold": "#FAD270",
+"red": "#5C1405",
+"wall": 5,
+"cat": "أحمر"
+},
+{
+"name": "ذهب",
+"gold": "#F7C163",
+"red": "#421B0A",
+"wall": 1,
+"cat": "ذهبي"
+},
+{
+"name": "عسل",
+"gold": "#F7C059",
+"red": "#471E0B",
+"wall": 13,
+"cat": "ذهبي"
+},
+{
+"name": "عنبر",
+"gold": "#F7BF4F",
+"red": "#4C220B",
+"wall": 10,
+"cat": "ذهبي"
+},
+{
+"name": "كهرمان",
+"gold": "#F7BE45",
+"red": "#421F0A",
+"wall": 2,
+"cat": "ذهبي"
+},
+{
+"name": "ذهب قديم",
+"gold": "#F7CA63",
+"red": "#47230B",
+"wall": 1,
+"cat": "ذهبي"
+},
+{
+"name": "نحاس لامع",
+"gold": "#F7C959",
+"red": "#4C270B",
+"wall": 13,
+"cat": "ذهبي"
+},
+{
+"name": "شمبانيا",
+"gold": "#F7C84F",
+"red": "#42240A",
+"wall": 10,
+"cat": "ذهبي"
+},
+{
+"name": "رمل",
+"gold": "#F7C845",
+"red": "#47280B",
+"wall": 2,
+"cat": "ذهبي"
+},
+{
+"name": "قمح",
+"gold": "#F7D263",
+"red": "#4C2D0B",
+"wall": 1,
+"cat": "ذهبي"
+},
+{
+"name": "تبر",
+"gold": "#F7D259",
+"red": "#42280A",
+"wall": 13,
+"cat": "ذهبي"
+},
+{
+"name": "أصفر ملكي",
+"gold": "#F7D24F",
+"red": "#472D0B",
+"wall": 10,
+"cat": "ذهبي"
+},
+{
+"name": "برونز",
+"gold": "#F7D345",
+"red": "#4C320B",
+"wall": 2,
+"cat": "ذهبي"
+},
+{
+"name": "خريف",
+"gold": "#F7DB63",
+"red": "#422C0A",
+"wall": 1,
+"cat": "ذهبي"
+},
+{
+"name": "زعفران",
+"gold": "#F7DB59",
+"red": "#47310B",
+"wall": 13,
+"cat": "ذهبي"
+},
+{
+"name": "سبائك",
+"gold": "#F7DC4F",
+"red": "#4C370B",
+"wall": 10,
+"cat": "ذهبي"
+},
+{
+"name": "تاج الذهب",
+"gold": "#F7DD45",
+"red": "#42310A",
+"wall": 2,
+"cat": "ذهبي"
+},
+{
+"name": "نيون سماوي",
+"gold": "#00FFFF",
+"red": "#420A0A",
+"wall": 4,
+"cat": "نيون"
+},
+{
+"name": "نيون وردي",
+"gold": "#004AFF",
+"red": "#421F0A",
+"wall": 5,
+"cat": "نيون"
+},
+{
+"name": "نيون أخضر",
+"gold": "#6A00FF",
+"red": "#42340A",
+"wall": 10,
+"cat": "نيون"
+},
+{
+"name": "بنفسجي كهربائي",
+"gold": "#2000FF",
+"red": "#3B420A",
+"wall": 6,
+"cat": "نيون"
+},
+{
+"name": "ليزر",
+"gold": "#D500FF",
+"red": "#26420A",
+"wall": 4,
+"cat": "نيون"
+},
+{
+"name": "فلورسنت",
+"gold": "#FF0075",
+"red": "#11420A",
+"wall": 5,
+"cat": "نيون"
+},
+{
+"name": "سايبر",
+"gold": "#FF00BF",
+"red": "#0A4218",
+"wall": 10,
+"cat": "نيون"
+},
+{
+"name": "ضوء الليل",
+"gold": "#FF000B",
+"red": "#0A422D",
+"wall": 6,
+"cat": "نيون"
+},
+{
+"name": "نيون برتقالي",
+"gold": "#FFAA00",
+"red": "#0A4242",
+"wall": 4,
+"cat": "نيون"
+},
+{
+"name": "بلازما",
+"gold": "#FF6000",
+"red": "#0A2D42",
+"wall": 5,
+"cat": "نيون"
+},
+{
+"name": "طاقة",
+"gold": "#EAFF00",
+"red": "#0A1842",
+"wall": 10,
+"cat": "نيون"
+},
+{
+"name": "شرارة",
+"gold": "#35FF00",
+"red": "#110A42",
+"wall": 6,
+"cat": "نيون"
+},
+{
+"name": "برق",
+"gold": "#80FF00",
+"red": "#260A42",
+"wall": 4,
+"cat": "نيون"
+},
+{
+"name": "مجرة نيون",
+"gold": "#00FF35",
+"red": "#3B0A42",
+"wall": 5,
+"cat": "نيون"
+},
+{
+"name": "أزرق كهربائي",
+"gold": "#00FFEA",
+"red": "#420A34",
+"wall": 10,
+"cat": "نيون"
+},
+{
+"name": "ليمون نيون",
+"gold": "#00FF9F",
+"red": "#420A1F",
+"wall": 6,
+"cat": "نيون"
+},
+{
+"name": "ثلج أبيض",
+"gold": "#EBF5FF",
+"red": "#3F484C",
+"wall": 11,
+"cat": "بسيط"
+},
+{
+"name": "لؤلؤ",
+"gold": "#E3ECFF",
+"red": "#404852",
+"wall": 6,
+"cat": "بسيط"
+},
+{
+"name": "رمادي ناعم",
+"gold": "#DBE1FF",
+"red": "#424757",
+"wall": 5,
+"cat": "بسيط"
+},
+{
+"name": "أبيض وأسود",
+"gold": "#EBEBFF",
+"red": "#38394C",
+"wall": 10,
+"cat": "بسيط"
+},
+{
+"name": "صفاء",
+"gold": "#E8E3FF",
+"red": "#454352",
+"wall": 11,
+"cat": "بسيط"
+},
+{
+"name": "نقاء",
+"gold": "#E7DBFF",
+"red": "#4B4457",
+"wall": 6,
+"cat": "بسيط"
+},
+{
+"name": "ضباب",
+"gold": "#F5EBFF",
+"red": "#443A4C",
+"wall": 5,
+"cat": "بسيط"
+},
+{
+"name": "سحاب",
+"gold": "#F6E3FF",
+"red": "#4C3C52",
+"wall": 10,
+"cat": "بسيط"
+},
+{
+"name": "حبر وورق",
+"gold": "#F9DBFF",
+"red": "#564757",
+"wall": 11,
+"cat": "بسيط"
+},
+{
+"name": "فضي",
+"gold": "#FFEBFF",
+"red": "#4C3C4A",
+"wall": 6,
+"cat": "بسيط"
+},
+{
+"name": "هدوء",
+"gold": "#FFE3FA",
+"red": "#523E4B",
+"wall": 5,
+"cat": "بسيط"
+},
+{
+"name": "نعومة",
+"gold": "#FFDBF3",
+"red": "#573F4A",
+"wall": 10,
+"cat": "بسيط"
+},
+{
+"name": "بساطة",
+"gold": "#FFEBF5",
+"red": "#4C3F42",
+"wall": 11,
+"cat": "بسيط"
+},
+{
+"name": "خفة",
+"gold": "#FFE3EC",
+"red": "#524042",
+"wall": 6,
+"cat": "بسيط"
+},
+{
+"name": "كريستال",
+"gold": "#FFDBE1",
+"red": "#574542",
+"wall": 5,
+"cat": "بسيط"
+},
+{
+"name": "رخام",
+"gold": "#FFEBEB",
+"red": "#4C3F38",
+"wall": 10,
+"cat": "بسيط"
+},
+{
+"name": "سباق",
+"gold": "#FFC619",
+"red": "#471515",
+"wall": 12,
+"cat": "سيارات"
+},
+{
+"name": "محرك",
+"gold": "#FF8C19",
+"red": "#152E47",
+"wall": 5,
+"cat": "سيارات"
+},
+{
+"name": "طريق سريع",
+"gold": "#FFD919",
+"red": "#471515",
+"wall": 4,
+"cat": "سيارات"
+},
+{
+"name": "سرعة",
+"gold": "#FFB219",
+"red": "#472E15",
+"wall": 9,
+"cat": "سيارات"
+},
+{
+"name": "عادم",
+"gold": "#FF6619",
+"red": "#471515",
+"wall": 12,
+"cat": "سيارات"
+},
+{
+"name": "إسفلت",
+"gold": "#FFEC19",
+"red": "#152647",
+"wall": 5,
+"cat": "سيارات"
+},
+{
+"name": "حلبة",
+"gold": "#FF9F19",
+"red": "#471E15",
+"wall": 4,
+"cat": "سيارات"
+},
+{
+"name": "نيتروز",
+"gold": "#FF5319",
+"red": "#153747",
+"wall": 9,
+"cat": "سيارات"
+},
+{
+"name": "ناقل الحركة",
+"gold": "#FFC619",
+"red": "#471515",
+"wall": 12,
+"cat": "سيارات"
+},
+{
+"name": "شاسيه",
+"gold": "#FF8C19",
+"red": "#152E47",
+"wall": 5,
+"cat": "سيارات"
+},
+{
+"name": "ترس",
+"gold": "#FFD919",
+"red": "#471515",
+"wall": 4,
+"cat": "سيارات"
+},
+{
+"name": "تيربو",
+"gold": "#FFB219",
+"red": "#472E15",
+"wall": 9,
+"cat": "سيارات"
+},
+{
+"name": "ماراثون",
+"gold": "#FF6619",
+"red": "#471515",
+"wall": 12,
+"cat": "سيارات"
+},
+{
+"name": "انجراف",
+"gold": "#FFEC19",
+"red": "#152647",
+"wall": 5,
+"cat": "سيارات"
+},
+{
+"name": "لفة سريعة",
+"gold": "#FF9F19",
+"red": "#471E15",
+"wall": 4,
+"cat": "سيارات"
+},
+{
+"name": "عدّاد",
+"gold": "#FF5319",
+"red": "#153747",
+"wall": 9,
+"cat": "سيارات"
+},
+{
+"name": "برج",
+"gold": "#4DE1FF",
+"red": "#47271D",
+"wall": 3,
+"cat": "مدينة"
+},
+{
+"name": "مدينة الليل",
+"gold": "#FFC94D",
+"red": "#1D2847",
+"wall": 8,
+"cat": "مدينة"
+},
+{
+"name": "جسر",
+"gold": "#4DE1FF",
+"red": "#1D2547",
+"wall": 4,
+"cat": "مدينة"
+},
+{
+"name": "ناطحة سحاب",
+"gold": "#FFC94D",
+"red": "#47271D",
+"wall": 13,
+"cat": "مدينة"
+},
+{
+"name": "أفق المدينة",
+"gold": "#4DE1FF",
+"red": "#1D2047",
+"wall": 3,
+"cat": "مدينة"
+},
+{
+"name": "شارع",
+"gold": "#FFC94D",
+"red": "#1D1D47",
+"wall": 8,
+"cat": "مدينة"
+},
+{
+"name": "ميناء",
+"gold": "#4DE1FF",
+"red": "#47271D",
+"wall": 4,
+"cat": "مدينة"
+},
+{
+"name": "سطح",
+"gold": "#FFC94D",
+"red": "#211D47",
+"wall": 13,
+"cat": "مدينة"
+},
+{
+"name": "مترو",
+"gold": "#4DE1FF",
+"red": "#241D47",
+"wall": 3,
+"cat": "مدينة"
+},
+{
+"name": "أضواء المدينة",
+"gold": "#FFC94D",
+"red": "#47271D",
+"wall": 8,
+"cat": "مدينة"
+},
+{
+"name": "ضباب المدينة",
+"gold": "#4DE1FF",
+"red": "#291D47",
+"wall": 4,
+"cat": "مدينة"
+},
+{
+"name": "حي قديم",
+"gold": "#FFC94D",
+"red": "#2C1D47",
+"wall": 13,
+"cat": "مدينة"
+},
+{
+"name": "غروب المدينة",
+"gold": "#4DE1FF",
+"red": "#47271D",
+"wall": 3,
+"cat": "مدينة"
+},
+{
+"name": "ليل القاهرة",
+"gold": "#FFC94D",
+"red": "#311D47",
+"wall": 8,
+"cat": "مدينة"
+},
+{
+"name": "شرفة",
+"gold": "#4DE1FF",
+"red": "#341D47",
+"wall": 4,
+"cat": "مدينة"
+},
+{
+"name": "زقاق",
+"gold": "#FFC94D",
+"red": "#47271D",
+"wall": 13,
+"cat": "مدينة"
+},
+{
+"name": "غابة",
+"gold": "#BAF77C",
+"red": "#114221",
+"wall": 7,
+"cat": "طبيعة"
+},
+{
+"name": "بحر",
+"gold": "#F7D87C",
+"red": "#113242",
+"wall": 9,
+"cat": "طبيعة"
+},
+{
+"name": "صحراء",
+"gold": "#F7CE7C",
+"red": "#422911",
+"wall": 11,
+"cat": "طبيعة"
+},
+{
+"name": "جبل",
+"gold": "#7CCEF7",
+"red": "#112142",
+"wall": 6,
+"cat": "طبيعة"
+},
+{
+"name": "واحة",
+"gold": "#F7F77C",
+"red": "#114232",
+"wall": 7,
+"cat": "طبيعة"
+},
+{
+"name": "نهر",
+"gold": "#7CF7E3",
+"red": "#113A42",
+"wall": 9,
+"cat": "طبيعة"
+},
+{
+"name": "شفق قطبي",
+"gold": "#F77CF7",
+"red": "#11423A",
+"wall": 11,
+"cat": "طبيعة"
+},
+{
+"name": "ثلج الجبل",
+"gold": "#F7E37C",
+"red": "#112E42",
+"wall": 6,
+"cat": "طبيعة"
+},
+{
+"name": "غروب",
+"gold": "#BAF77C",
+"red": "#114221",
+"wall": 7,
+"cat": "طبيعة"
+},
+{
+"name": "نخيل",
+"gold": "#F7D87C",
+"red": "#113242",
+"wall": 9,
+"cat": "طبيعة"
+},
+{
+"name": "مرجان",
+"gold": "#F7CE7C",
+"red": "#422911",
+"wall": 11,
+"cat": "طبيعة"
+},
+{
+"name": "شلال",
+"gold": "#7CCEF7",
+"red": "#112142",
+"wall": 6,
+"cat": "طبيعة"
+},
+{
+"name": "سهل",
+"gold": "#F7F77C",
+"red": "#114232",
+"wall": 7,
+"cat": "طبيعة"
+},
+{
+"name": "نجوم",
+"gold": "#7CF7E3",
+"red": "#113A42",
+"wall": 9,
+"cat": "طبيعة"
+},
+{
+"name": "وادي",
+"gold": "#F77CF7",
+"red": "#11423A",
+"wall": 11,
+"cat": "طبيعة"
+},
+{
+"name": "عاصفة",
+"gold": "#F7E37C",
+"red": "#112E42",
+"wall": 6,
+"cat": "طبيعة"
+}
+],
+"icons": [
+{
+"name": "دائري ذهبي",
+"shape": "circle",
+"ring": "#FFCC33",
+"fill": "#382D0B"
+},
+{
+"name": "دائري أحمر",
+"shape": "circle",
+"ring": "#FF3333",
+"fill": "#380B0B"
+},
+{
+"name": "دائري سماوي",
+"shape": "circle",
+"ring": "#33EEFF",
+"fill": "#0B3438"
+},
+{
+"name": "دائري وردي",
+"shape": "circle",
+"ring": "#FF33BB",
+"fill": "#380B29"
+},
+{
+"name": "دائري أخضر",
+"shape": "circle",
+"ring": "#33FF55",
+"fill": "#0B3813"
+},
+{
+"name": "دائري بنفسجي",
+"shape": "circle",
+"ring": "#9933FF",
+"fill": "#220B38"
+},
+{
+"name": "دائري برتقالي",
+"shape": "circle",
+"ring": "#FF8833",
+"fill": "#381E0B"
+},
+{
+"name": "دائري أزرق",
+"shape": "circle",
+"ring": "#3388FF",
+"fill": "#0B1E38"
+},
+{
+"name": "دائري فيروزي",
+"shape": "circle",
+"ring": "#33FFCC",
+"fill": "#0B382D"
+},
+{
+"name": "دائري ليموني",
+"shape": "circle",
+"ring": "#DDFF33",
+"fill": "#31380B"
+},
+{
+"name": "دائري أبيض",
+"shape": "circle",
+"ring": "#FFFFFF",
+"fill": "#242424"
+},
+{
+"name": "دائري فضي",
+"shape": "circle",
+"ring": "#BFBFBF",
+"fill": "#242424"
+},
+{
+"name": "مربع مدوّر ذهبي",
+"shape": "squircle",
+"ring": "#FFCC33",
+"fill": "#382D0B"
+},
+{
+"name": "مربع مدوّر أحمر",
+"shape": "squircle",
+"ring": "#FF3333",
+"fill": "#380B0B"
+},
+{
+"name": "مربع مدوّر سماوي",
+"shape": "squircle",
+"ring": "#33EEFF",
+"fill": "#0B3438"
+},
+{
+"name": "مربع مدوّر وردي",
+"shape": "squircle",
+"ring": "#FF33BB",
+"fill": "#380B29"
+},
+{
+"name": "مربع مدوّر أخضر",
+"shape": "squircle",
+"ring": "#33FF55",
+"fill": "#0B3813"
+},
+{
+"name": "مربع مدوّر بنفسجي",
+"shape": "squircle",
+"ring": "#9933FF",
+"fill": "#220B38"
+},
+{
+"name": "مربع مدوّر برتقالي",
+"shape": "squircle",
+"ring": "#FF8833",
+"fill": "#381E0B"
+},
+{
+"name": "مربع مدوّر أزرق",
+"shape": "squircle",
+"ring": "#3388FF",
+"fill": "#0B1E38"
+},
+{
+"name": "مربع مدوّر فيروزي",
+"shape": "squircle",
+"ring": "#33FFCC",
+"fill": "#0B382D"
+},
+{
+"name": "مربع مدوّر ليموني",
+"shape": "squircle",
+"ring": "#DDFF33",
+"fill": "#31380B"
+},
+{
+"name": "مربع مدوّر أبيض",
+"shape": "squircle",
+"ring": "#FFFFFF",
+"fill": "#242424"
+},
+{
+"name": "مربع مدوّر فضي",
+"shape": "squircle",
+"ring": "#BFBFBF",
+"fill": "#242424"
+},
+{
+"name": "مربع ذهبي",
+"shape": "square",
+"ring": "#FFCC33",
+"fill": "#382D0B"
+},
+{
+"name": "مربع أحمر",
+"shape": "square",
+"ring": "#FF3333",
+"fill": "#380B0B"
+},
+{
+"name": "مربع سماوي",
+"shape": "square",
+"ring": "#33EEFF",
+"fill": "#0B3438"
+},
+{
+"name": "مربع وردي",
+"shape": "square",
+"ring": "#FF33BB",
+"fill": "#380B29"
+},
+{
+"name": "مربع أخضر",
+"shape": "square",
+"ring": "#33FF55",
+"fill": "#0B3813"
+},
+{
+"name": "مربع بنفسجي",
+"shape": "square",
+"ring": "#9933FF",
+"fill": "#220B38"
+},
+{
+"name": "مربع برتقالي",
+"shape": "square",
+"ring": "#FF8833",
+"fill": "#381E0B"
+},
+{
+"name": "مربع أزرق",
+"shape": "square",
+"ring": "#3388FF",
+"fill": "#0B1E38"
+},
+{
+"name": "مربع فيروزي",
+"shape": "square",
+"ring": "#33FFCC",
+"fill": "#0B382D"
+},
+{
+"name": "مربع ليموني",
+"shape": "square",
+"ring": "#DDFF33",
+"fill": "#31380B"
+},
+{
+"name": "مربع أبيض",
+"shape": "square",
+"ring": "#FFFFFF",
+"fill": "#242424"
+},
+{
+"name": "مربع فضي",
+"shape": "square",
+"ring": "#BFBFBF",
+"fill": "#242424"
+},
+{
+"name": "معيّن ذهبي",
+"shape": "diamond",
+"ring": "#FFCC33",
+"fill": "#382D0B"
+},
+{
+"name": "معيّن أحمر",
+"shape": "diamond",
+"ring": "#FF3333",
+"fill": "#380B0B"
+},
+{
+"name": "معيّن سماوي",
+"shape": "diamond",
+"ring": "#33EEFF",
+"fill": "#0B3438"
+},
+{
+"name": "معيّن وردي",
+"shape": "diamond",
+"ring": "#FF33BB",
+"fill": "#380B29"
+},
+{
+"name": "معيّن أخضر",
+"shape": "diamond",
+"ring": "#33FF55",
+"fill": "#0B3813"
+},
+{
+"name": "معيّن بنفسجي",
+"shape": "diamond",
+"ring": "#9933FF",
+"fill": "#220B38"
+},
+{
+"name": "معيّن برتقالي",
+"shape": "diamond",
+"ring": "#FF8833",
+"fill": "#381E0B"
+},
+{
+"name": "معيّن أزرق",
+"shape": "diamond",
+"ring": "#3388FF",
+"fill": "#0B1E38"
+},
+{
+"name": "معيّن فيروزي",
+"shape": "diamond",
+"ring": "#33FFCC",
+"fill": "#0B382D"
+},
+{
+"name": "معيّن ليموني",
+"shape": "diamond",
+"ring": "#DDFF33",
+"fill": "#31380B"
+},
+{
+"name": "معيّن أبيض",
+"shape": "diamond",
+"ring": "#FFFFFF",
+"fill": "#242424"
+},
+{
+"name": "معيّن فضي",
+"shape": "diamond",
+"ring": "#BFBFBF",
+"fill": "#242424"
+}
+],
+"iconPacks": [
+{
+"id": "combo",
+"name": "المجموعة الكاملة",
+"desc": "شعارات التطبيقات المشهورة + أيقونات النظام (اتصال، رسائل، كاميرا، إعدادات...)",
+"license": "Simple Icons CC0 1.0 + Material Design Icons Apache 2.0",
+"url": "https://raw.githubusercontent.com/mfya84882-oss/Mafia-Telegram/master/mafia-launcher/packs/combo.zip"
+},
+{
+"id": "brands",
+"name": "شعارات التطبيقات",
+"desc": "واتساب، تيليجرام، يوتيوب، إنستجرام وغيرها",
+"license": "Simple Icons, CC0 1.0 (الشعارات علامات تجارية لأصحابها)",
+"url": "https://raw.githubusercontent.com/mfya84882-oss/Mafia-Telegram/master/mafia-launcher/packs/brands.zip"
+},
+{
+"id": "material",
+"name": "أيقونات النظام",
+"desc": "اتصال، رسائل، كاميرا، معرض، ساعة، إعدادات...",
+"license": "Material Design Icons, Apache 2.0",
+"url": "https://raw.githubusercontent.com/mfya84882-oss/Mafia-Telegram/master/mafia-launcher/packs/material.zip"
+}
+]
 }

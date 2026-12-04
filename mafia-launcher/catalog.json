@@ -1,19 +1,102 @@
 {
-  "version": 1,
-  "themes": [
-    {"name": "ياقوت", "gold": "#FFE6B8", "red": "#7A0030", "wall": 1},
-    {"name": "كربون", "gold": "#00E5FF", "red": "#102A33", "wall": 3},
-    {"name": "نحاس", "gold": "#E8A87C", "red": "#5C2E12", "wall": 2},
-    {"name": "ثلج", "gold": "#FFFFFF", "red": "#1B3A5C", "wall": 0},
-    {"name": "فوشيا", "gold": "#FF8AD8", "red": "#5A0A45", "wall": 1},
-    {"name": "أخضر عسكري", "gold": "#C8D26B", "red": "#2E3B12", "wall": 3}
-  ],
-  "icons": [
-    {"name": "دائري ذهبي", "shape": "circle", "ring": "#D4AF37", "fill": "#3A0A0A"},
-    {"name": "مربع مدوّر سماوي", "shape": "squircle", "ring": "#00E5FF", "fill": "#0B1F26"},
-    {"name": "مربع أبيض", "shape": "square", "ring": "#FFFFFF", "fill": "#222222"},
-    {"name": "معيّن وردي", "shape": "diamond", "ring": "#FF8AD8", "fill": "#3A0A2E"},
-    {"name": "دائرة حمراء", "shape": "circle", "ring": "#FF3030", "fill": "#5A0000"},
-    {"name": "مربع مدوّر زيتي", "shape": "squircle", "ring": "#C8D26B", "fill": "#1F2A0A"}
-  ]
+ "version": 2,
+ "themes": [
+  {
+   "name": "ياقوت",
+   "gold": "#FFE6B8",
+   "red": "#7A0030",
+   "wall": 1
+  },
+  {
+   "name": "كربون",
+   "gold": "#00E5FF",
+   "red": "#102A33",
+   "wall": 3
+  },
+  {
+   "name": "نحاس",
+   "gold": "#E8A87C",
+   "red": "#5C2E12",
+   "wall": 2
+  },
+  {
+   "name": "ثلج",
+   "gold": "#FFFFFF",
+   "red": "#1B3A5C",
+   "wall": 0
+  },
+  {
+   "name": "فوشيا",
+   "gold": "#FF8AD8",
+   "red": "#5A0A45",
+   "wall": 1
+  },
+  {
+   "name": "أخضر عسكري",
+   "gold": "#C8D26B",
+   "red": "#2E3B12",
+   "wall": 3
+  }
+ ],
+ "icons": [
+  {
+   "name": "دائري ذهبي",
+   "shape": "circle",
+   "ring": "#D4AF37",
+   "fill": "#3A0A0A"
+  },
+  {
+   "name": "مربع مدوّر سماوي",
+   "shape": "squircle",
+   "ring": "#00E5FF",
+   "fill": "#0B1F26"
+  },
+  {
+   "name": "مربع أبيض",
+   "shape": "square",
+   "ring": "#FFFFFF",
+   "fill": "#222222"
+  },
+  {
+   "name": "معيّن وردي",
+   "shape": "diamond",
+   "ring": "#FF8AD8",
+   "fill": "#3A0A2E"
+  },
+  {
+   "name": "دائرة حمراء",
+   "shape": "circle",
+   "ring": "#FF3030",
+   "fill": "#5A0000"
+  },
+  {
+   "name": "مربع مدوّر زيتي",
+   "shape": "squircle",
+   "ring": "#C8D26B",
+   "fill": "#1F2A0A"
+  }
+ ],
+ "iconPacks": [
+  {
+   "id": "combo",
+   "name": "المجموعة الكاملة",
+   "desc": "شعارات التطبيقات المشهورة + أيقونات النظام (اتصال، رسائل، كاميرا، إعدادات...)",
+   "license": "Simple Icons CC0 1.0 + Material Design Icons Apache 2.0",
+   "url": "https://raw.githubusercontent.com/mfya84882-oss/Mafia-Telegram/master/mafia-launcher/packs/combo.zip"
+  },
+  {
+   "id": "brands",
+   "name": "شعارات التطبيقات",
+   "desc": "واتساب، تيليجرام، يوتيوب، إنستجرام وغيرها",
+   "license": "Simple Icons, CC0 1.0 (الشعارات علامات تجارية لأصحابها)",
+   "url": "https://raw.githubusercontent.com/mfya84882-oss/Mafia-Telegram/master/mafia-launcher/packs/brands.zip"
+  },
+  {
+   "id": "material",
+   "name": "أيقونات النظام",
+   "desc": "اتصال، رسائل، كاميرا، معرض، ساعة، إعدادات...",
+   "license": "Material Design Icons, Apache 2.0",
+   "url": "https://raw.githubusercontent.com/mfya84882-oss/Mafia-Telegram/master/mafia-launcher/packs/material.zip"
+  }
+ ]
 }
